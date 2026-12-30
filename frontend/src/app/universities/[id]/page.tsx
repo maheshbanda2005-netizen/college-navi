@@ -7,7 +7,7 @@ import { addToCompare } from '@/store/store';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import toast from 'react-hot-toast';
 import { getCollegeById, CollegeDetail } from '@/data/collegesData';
-import { api } from '@/lib/api';
+import { universityApi } from '@/lib/api';
 
 export default function UniversityDetailPage() {
   const params = useParams();
@@ -31,10 +31,10 @@ export default function UniversityDetailPage() {
 
     // If ID looks like a backend MongoDB ObjectId, fetch additional details from API
     if (collegeId && /^[0-9a-fA-F]{24}$/.test(collegeId)) {
-      api.universities.getById(collegeId)
-        .then((res: any) => {
-          if (res.data?.success && res.data?.data) {
-            const apiData = res.data.data;
+      universityApi.getById(collegeId)
+        .then((res) => {
+          if (res.success && res.data) {
+            const apiData = res.data as any;
             setCollege((prev) => ({
               ...prev,
               name: apiData.name || prev.name,
